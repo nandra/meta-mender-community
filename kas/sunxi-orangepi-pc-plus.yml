@@ -1,0 +1,44 @@
+header:
+  version: 14
+  includes:
+  - kas/include/mender-full.yml
+  - kas/include/arm.yml
+
+repos:
+  meta-mender-community:
+    layers:
+      meta-mender-sunxi:
+
+  meta-openembedded:
+    layers:
+      meta-filesystems:
+      meta-multimedia:
+      meta-networking:
+      meta-oe:
+      meta-python:
+
+  meta-sunxi:
+    url: https://github.com/linux-sunxi/meta-sunxi.git
+    refspec: scarthgap
+
+local_conf_header:
+  sunxi: |
+    MENDER_BOOT_PART_SIZE_MB = "64"
+    MENDER_STORAGE_TOTAL_SIZE_MB = "4096"
+
+    IMAGE_INSTALL:append = " kernel-image kernel-devicetree kernel-modules"
+
+    IMAGE_BOOT_FILES = "boot.scr"
+
+    MENDER_IMAGE_BOOTLOADER_FILE="u-boot-sunxi-with-spl.bin"
+    MENDER_IMAGE_BOOTLOADER_BOOTSECTOR_OFFSET="16"
+
+    # disable uefi
+    MENDER_FEATURES_ENABLE:append = " mender-uboot mender-image-sd"
+    MENDER_FEATURES_DISABLE:append = " mender-grub mender-image-uefi"
+    # disable root login + enable ssh
+    IMAGE_FEATURES += "debug-tweaks ssh-server-dropbear"
+    INHERIT += "rm_work"
+
+machine: orange-pi-pc-plus
+distro: poky

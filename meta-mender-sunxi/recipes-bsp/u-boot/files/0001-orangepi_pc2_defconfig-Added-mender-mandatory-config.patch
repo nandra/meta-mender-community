@@ -1,0 +1,32 @@
+From 46e94e66fcf4c9d793a9ec6c1181dd06547f6ffe Mon Sep 17 00:00:00 2001
+From: Marek Belisko <marek.belisko@gmail.com>
+Date: Fri, 3 Oct 2025 14:11:12 +0200
+Subject: [PATCH] orangepi_pc2_defconfig: Added mender mandatory configs
+
+Added them to sunxi_common.h seems doesn't work anymore.
+
+Upstream-Status: Inappropriate [Mender specific]
+
+Signed-off-by: Marek Belisko <marek.belisko@gmail.com>
+---
+ configs/orangepi_pc2_defconfig | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/configs/orangepi_pc2_defconfig b/configs/orangepi_pc2_defconfig
+index fb6fbaf787a..90ab086c745 100644
+--- a/configs/orangepi_pc2_defconfig
++++ b/configs/orangepi_pc2_defconfig
+@@ -8,6 +8,10 @@ CONFIG_DRAM_ZQ=3881977
+ CONFIG_SPL_SPI_SUNXI=y
+ # CONFIG_SYS_MALLOC_CLEAR_ON_INIT is not set
+ CONFIG_SPL_I2C=y
++CONFIG_SYS_REDUNDAND_ENVIRONMENT=y
++CONFIG_ENV_OFFSET_REDUND=0x1000000
++CONFIG_BOOTCOUNT_LIMIT=y
++CONFIG_BOOTCOUNT_ENV=y
+ CONFIG_SPL_SYS_I2C_LEGACY=y
+ CONFIG_SYS_I2C_MVTWSI=y
+ CONFIG_SPI_FLASH_MACRONIX=y
+-- 
+2.25.1
+
